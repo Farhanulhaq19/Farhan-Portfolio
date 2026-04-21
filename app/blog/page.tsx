@@ -1,17 +1,18 @@
-'use client'
+﻿'use client'
 
 import React from 'react'
 import SectionTitle from '@/components/ui/SectionTitle'
 import Card from '@/components/ui/Card'
-import Button from '@/components/ui/Button'
 import { blogPosts } from '@/lib/data/blog'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { FaCalendar, FaClock, FaArrowRight } from 'react-icons/fa'
+import BackButton from '@/components/ui/BackButton'
 
 export default function BlogPage() {
   return (
     <div className='pt-20 pb-20 bg-gray-50'>
+      <BackButton />
       <div className='container mx-auto px-4'>
         <SectionTitle 
           title='Our Blog' 
@@ -30,7 +31,7 @@ export default function BlogPage() {
               <Card className='h-full flex flex-col hover:shadow-2xl transition-all duration-300'>
                 <div className='relative h-48 mb-4 rounded-lg overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20'>
                   <div className='absolute inset-0 flex items-center justify-center'>
-                    <span className='text-6xl'>??</span>
+                    <span className='text-6xl'>📝</span>
                   </div>
                 </div>
                 
@@ -46,7 +47,7 @@ export default function BlogPage() {
                 </div>
                 
                 <h3 className='text-xl font-bold text-secondary mb-3 hover:text-primary transition-colors'>
-                  <Link href={/blog/}>
+                  <Link href={`/blog/${post.slug}`}>
                     {post.title}
                   </Link>
                 </h3>
@@ -56,7 +57,7 @@ export default function BlogPage() {
                 </p>
                 
                 <Link 
-                  href={/blog/}
+                  href={`/blog/${post.slug}`}
                   className='inline-flex items-center text-primary font-semibold hover:gap-2 transition-all duration-300'
                 >
                   Read More
@@ -65,12 +66,6 @@ export default function BlogPage() {
               </Card>
             </motion.div>
           ))}
-        </div>
-        
-        <div className='text-center mt-12'>
-          <Button variant='outline' size='lg'>
-            Load More Posts
-          </Button>
         </div>
       </div>
     </div>

@@ -1,10 +1,10 @@
 ﻿'use client'
 
 import React from 'react'
-import SectionTitle from '@/components/ui/SectionTitle'
 import Button from '@/components/ui/Button'
 import { motion } from 'framer-motion'
 import { FaCheckCircle, FaDownload } from 'react-icons/fa'
+import Image from 'next/image'
 
 const About: React.FC = () => {
   const handleDownloadCV = () => {
@@ -17,11 +17,15 @@ const About: React.FC = () => {
   return (
     <section id='about' className='py-20 bg-gray-50'>
       <div className='container mx-auto px-4'>
-        <SectionTitle 
-          title='About Me' 
-          subtitle='Software Engineer | Flutter Developer | Web Developer'
-          centered={false}
-        />
+        <div className='mb-12'>
+          <h2 className='text-4xl md:text-5xl font-bold text-primary mb-4'>
+            About Me
+          </h2>
+          <p className='text-gray-600 text-lg'>
+            Software Engineer | Flutter Developer | Web Developer
+          </p>
+          <div className='w-24 h-1 bg-primary mt-4'></div>
+        </div>
         
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 items-center'>
           <motion.div
@@ -31,7 +35,7 @@ const About: React.FC = () => {
             viewport={{ once: true }}
           >
             <p className='text-gray-700 text-lg mb-6 leading-relaxed'>
-              I am a 6th-semester BSSE student at Riphah International University with hands-on experience building mobile apps and web platforms. My technical toolkit includes Flutter, Dart, C++, Python, React, TypeScript, and SQL.
+              I am a BSSE student at Riphah International University with hands-on experience building mobile apps and web platforms. My technical toolkit includes Flutter, Dart, C++, Python, React, TypeScript, and SQL.
             </p>
             
             <p className='text-gray-700 text-lg mb-6 leading-relaxed'>
@@ -67,21 +71,13 @@ const About: React.FC = () => {
             viewport={{ once: true }}
             className='relative'
           >
-            <div className='relative h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center'>
-              <div className='text-center p-8'>
-                <div className='text-7xl mb-4'>📱</div>
-                <h3 className='text-2xl font-bold text-secondary mb-2'>Farhan Ul Haq</h3>
-                <p className='text-primary font-semibold'>Software Engineer</p>
-                <div className='mt-6 space-y-2 text-gray-700'>
-                  <p><strong>Email:</strong> Farhanulhaq019@gmail.com</p>
-                  <p><strong>Phone:</strong> 0332-1931887</p>
-                  <p><strong>Location:</strong> Islamabad, Pakistan</p>
-                </div>
-              </div>
-            </div>
-            <div className='absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-xl shadow-xl'>
-              <p className='text-3xl font-bold'>6th</p>
-              <p className='text-sm'>Semester BSSE</p>
+            <div className='relative h-[450px] rounded-2xl overflow-hidden shadow-2xl'>
+              <Image
+                src='/images/profile.jpg'
+                alt='Farhan Ul Haq'
+                fill
+                className='object-cover'
+              />
             </div>
           </motion.div>
         </div>

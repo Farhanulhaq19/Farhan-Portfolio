@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import SectionTitle from '@/components/ui/SectionTitle'
 import Button from '@/components/ui/Button'
 import { motion } from 'framer-motion'
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin, FaGlobe } from 'react-icons/fa'
+import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin } from 'react-icons/fa'
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -17,23 +17,11 @@ const Contact: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     
-    // Create email body with all form information
-    const emailBody = `
-Name: ${formData.name}
-Email: ${formData.email}
-
-Message:
-${formData.message}
-    `.trim()
+    const emailBody = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`
+    const mailtoLink = `mailto:Farhanulhaq019@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${emailBody}`
     
-    // Create mailto link with subject and body
-    const mailtoLink = `mailto:Farhanulhaq019@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(emailBody)}`
-    
-    // Open user's default email client
-    window.location.href = mailtoLink
-    
-    // Optional: Show confirmation message
-    alert('Your email client should open. If not, please email me directly at Farhanulhaq019@gmail.com')
+    // Use window.open with '_self' to open in same window
+    window.open(mailtoLink, '_self')
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -63,13 +51,12 @@ ${formData.message}
             </h3>
             <p className='text-gray-600 mb-8'>
               I'm currently seeking internship opportunities in software development. 
-              Feel free to reach out if you'd like to discuss potential collaborations 
-              or have any questions!
+              Feel free to reach out!
             </p>
             
             <div className='space-y-6'>
               <div className='flex items-start gap-4'>
-                <div className='w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0'>
+                <div className='w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center'>
                   <FaPhone className='text-xl text-primary' />
                 </div>
                 <div>
@@ -81,7 +68,7 @@ ${formData.message}
               </div>
               
               <div className='flex items-start gap-4'>
-                <div className='w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0'>
+                <div className='w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center'>
                   <FaEnvelope className='text-xl text-primary' />
                 </div>
                 <div>
@@ -93,7 +80,7 @@ ${formData.message}
               </div>
               
               <div className='flex items-start gap-4'>
-                <div className='w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0'>
+                <div className='w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center'>
                   <FaMapMarkerAlt className='text-xl text-primary' />
                 </div>
                 <div>
@@ -112,21 +99,7 @@ ${formData.message}
                 <a href='https://www.linkedin.com/in/farhan-ul-haq-89b867366/' target='_blank' className='w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors'>
                   <FaLinkedin className='text-xl' />
                 </a>
-                <a href='https://farhan-portfolio-three-theta.vercel.app/' target='_blank' className='w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors'>
-                  <FaGlobe className='text-xl' />
-                </a>
               </div>
-            </div>
-            
-            {/* Direct email button as fallback */}
-            <div className='mt-6 p-4 bg-gray-50 rounded-lg'>
-              <p className='text-sm text-gray-600 mb-2'>📧 Prefer to email directly?</p>
-              <a 
-                href='mailto:Farhanulhaq019@gmail.com' 
-                className='text-primary font-medium hover:underline'
-              >
-                Click here to open your email app
-              </a>
             </div>
           </motion.div>
           
@@ -139,7 +112,7 @@ ${formData.message}
             <form onSubmit={handleSubmit} className='space-y-6'>
               <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
                 <div>
-                  <label className='block text-gray-700 mb-2'>Name *</label>
+                  <label className='block text-gray-700 mb-2'>Name</label>
                   <input
                     type='text'
                     name='name'
@@ -147,11 +120,10 @@ ${formData.message}
                     onChange={handleChange}
                     className='w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary'
                     required
-                    placeholder='John Doe'
                   />
                 </div>
                 <div>
-                  <label className='block text-gray-700 mb-2'>Email *</label>
+                  <label className='block text-gray-700 mb-2'>Email</label>
                   <input
                     type='email'
                     name='email'
@@ -159,13 +131,12 @@ ${formData.message}
                     onChange={handleChange}
                     className='w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary'
                     required
-                    placeholder='john@example.com'
                   />
                 </div>
               </div>
               
               <div>
-                <label className='block text-gray-700 mb-2'>Subject *</label>
+                <label className='block text-gray-700 mb-2'>Subject</label>
                 <input
                   type='text'
                   name='subject'
@@ -173,12 +144,11 @@ ${formData.message}
                   onChange={handleChange}
                   className='w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary'
                   required
-                  placeholder='Internship Opportunity / Project Collaboration'
                 />
               </div>
               
               <div>
-                <label className='block text-gray-700 mb-2'>Message *</label>
+                <label className='block text-gray-700 mb-2'>Message</label>
                 <textarea
                   name='message'
                   value={formData.message}
@@ -186,17 +156,12 @@ ${formData.message}
                   rows={5}
                   className='w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary resize-none'
                   required
-                  placeholder='Hi Farhan, I would like to discuss...'
                 />
               </div>
               
               <Button type='submit' variant='primary' size='lg' className='w-full'>
-                Send Message (Opens Email)
+                Send Message
               </Button>
-              
-              <p className='text-xs text-gray-500 text-center mt-2'>
-                This will open your default email client (Gmail, Outlook, etc.)
-              </p>
             </form>
           </motion.div>
         </div>
