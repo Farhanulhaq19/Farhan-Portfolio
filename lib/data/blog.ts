@@ -1,0 +1,58 @@
+import { BlogPost } from '@/types'
+
+export const blogPosts: BlogPost[] = [
+  {
+    id: 1,
+    title: 'The Future of Web Design: Trends 2026',
+    excerpt: 'Explore the latest trends shaping the future of web design and user experience.',
+    date: 'April 15, 2026',
+    readTime: '5 min read',
+    image: '/images/blog/trends.jpg',
+    slug: 'future-web-design-trends-2026',
+  },
+  {
+    id: 2,
+    title: 'Mastering React Server Components',
+    excerpt: 'A comprehensive guide to using React Server Components effectively.',
+    date: 'April 10, 2026',
+    readTime: '8 min read',
+    image: '/images/blog/react-server.jpg',
+    slug: 'mastering-react-server-components',
+  },
+  {
+    id: 3,
+    title: 'Why TypeScript is Essential for Modern Development',
+    excerpt: 'Discover why TypeScript has become indispensable in modern web development.',
+    date: 'April 5, 2026',
+    readTime: '6 min read',
+    image: '/images/blog/typescript.jpg',
+    slug: 'typescript-essential-modern-development',
+  },
+  {
+    id: 4,
+    title: 'Building Accessible Websites: A Complete Guide',
+    excerpt: 'Learn how to create websites that are accessible to everyone.',
+    date: 'March 28, 2026',
+    readTime: '7 min read',
+    image: '/images/blog/accessibility.jpg',
+    slug: 'building-accessible-websites-guide',
+  },
+  {
+    id: 5,
+    title: 'Optimizing Performance in Next.js Applications',
+    excerpt: 'Tips and tricks to make your Next.js apps blazing fast.',
+    date: 'March 20, 2026',
+    readTime: '6 min read',
+    image: '/images/blog/performance.jpg',
+    slug: 'optimizing-performance-nextjs',
+  },
+  {
+    id: 6,
+    title: 'The Complete Guide to Tailwind CSS',
+    excerpt: 'Master Tailwind CSS and build beautiful interfaces faster.',
+    date: 'March 15, 2026',
+    readTime: '10 min read',
+    image: '/images/blog/tailwind.jpg',
+    slug: 'complete-guide-tailwind-css',
+  },
+]
